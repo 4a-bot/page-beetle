@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102826">
+<title>翻頁蟲｜不存在植物的標本館</title>
+<script>
+  // Unmarked links open the live, resumable board. Earlier chapter bookmarks stay valid.
+  if (!location.hash || location.hash === '#title') location.replace('garden/index.html' + location.search);
+</script>
+<link rel="stylesheet" href="assets/world.css">
+<link rel="stylesheet" href="assets/herbarium.css">
+<script src="play/engine.js" defer></script>
+<script src="assets/catalogue.js" defer></script>
+<script src="garden/levels.js" defer></script>
+<script src="garden/engine.js" defer></script>
+<script src="garden/ecology-marks.js" defer></script><script src="garden/passport.js" defer></script>
+<script src="assets/herbarium.js" defer></script>
+<script src="assets/atlas.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳至場景</a>
+<header class="hud">
+<a href="garden/index.html" class="brand" aria-label="翻頁蟲，回到目前的活體植物"><i class="emblem" aria-hidden="true"></i> 翻頁蟲<span>不存在植物的標本館</span></a>
+<nav class="top-tools" aria-label="遊戲導覽"><a href="#map" data-world-nav="map">群島航圖</a><a href="#museum" data-world-nav="museum">標本櫃</a><button id="sound" aria-label="開啟音效" aria-pressed="false"><i aria-hidden="true">♫</i><span> 音效關</span></button></nav>
+</header>
+<main id="main-content" tabindex="-1">
+<section class="screen map-view" id="map-screen" aria-labelledby="map-name" hidden>
+<div class="island-stage">
+  <header class="chart-caption"><h1 id="map-name">紙上群島</h1><p>選一處棲地登岸，或沿海岸的郵路採種。</p></header>
+  <div class="map-viewport">
+    <div class="map-art">
+      <img alt="左島的鐘形花舍、右上藍曬山脈和右下紙造水車由橋相連，北邊是溫室樹，東邊小島是滑翔起點。" src="assets/world-islands.webp">
+      <a class="landmark" href="garden/index.html" data-place="garden"><i aria-hidden="true">❧</i><span>活頁溫室</span></a>
+      <a class="landmark" href="play/index.html?level=1" data-place="museum"><i aria-hidden="true">✥</i><span>雙頁修復台</span></a>
+      <a class="landmark" href="expedition/index.html" data-place="expedition"><i aria-hidden="true">✧</i><span>裂頁遠征</span></a>
+      <a class="landmark" href="forge/index.html" data-place="forge"><i aria-hidden="true">✎</i><span>造頁工坊</span></a>
+      <a class="landmark" href="flight/index.html" data-place="flight"><i aria-hidden="true">➶</i><span>頁間滑翔</span></a>
+      <div class="navigator-bug" id="traveler" aria-hidden="true"><i class="bug"></i></div>
+    </div>
+  </div>
+  <nav class="chart-instruments" aria-label="桌面器具">
+    <a href="trails/index.html?mode=daily"><span aria-hidden="true">☾</span> 今日節候郵路</a>
+    <a href="trails/index.html?mode=wild"><span aria-hidden="true">❧</span> 自由採集航線</a>
+    <a href="diffusion/index.html"><span aria-hidden="true">◇</span> 生成藏印</a>
+    
+    
+  </nav>
+</div>
+</section>
+<section id="museum-screen" class="screen cabinet-screen" aria-labelledby="chamber-title" hidden>
+<header class="cabinet-h"><div><h1 id="chamber-title">植物標本櫃</h1></div><span id="cabinet-total" aria-live="polite"></span></header>
+<div class="herbarium-bench">
+  <figure class="light-box" id="light-box"><div class="plate-shell" id="plate-shell">
+    <div class="plate-warm"><img id="plate-natural" alt=""></div>
+    <div class="plate-blue"><img id="plate-blue" alt=""></div>
+    <div class="scanline" aria-hidden="true"><i>◈</i></div>
+    <span id="plate-id" class="plate-id"></span><span class="light-label" id="light-label">透光比對</span></div>
+    <div class="light-rail" id="light-rail"><label for="light-mix">手彩</label><input id="light-mix" type="range" min="0" max="100" value="72" aria-label="調整手彩原稿與藍曬拓稿的分界"><label for="light-mix">藍曬</label></div>
+  </figure>
+  <div class="plant-file"><span id="plate-seal"></span><h2 id="plate-name"></h2><p id="plate-form"></p><p id="plate-law"></p><p id="plate-parts"></p><div id="plate-objectives"></div><details id="plate-habit" hidden><summary></summary><p></p></details><nav id="plate-missions" aria-label="選擇此株關卡"><a class="study-link" id="plate-enter" href="garden/index.html">前往棲地</a></nav></div>
+</div>
+<div class="tray-controls"><div class="tray-filters" role="group" aria-label="篩選採集標本"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="new" aria-pressed="false">待採</button><button data-filter="collected" aria-pressed="false">已採</button></div><div class="tray-browse"><button type="button" id="tray-prev" aria-label="上一株">‹</button><span id="tray-position"></span><button type="button" id="tray-next" aria-label="下一株">›</button></div></div>
+<div class="drawers" id="drawers" aria-label="抽屜中的標本籤"></div>
+<div class="cabinet-tools"><a href="#volumes">翻閱三冊雙頁原稿　↗</a><a href="diffusion/index.html#collection">三株館藏印冊　↗</a><a href="garden/imprint/index.html?chest=1">溫室拓片匣　↗</a><a href="#prologue">試拉序章描圖　↗</a></div>
+</section>
+<section id="volumes-screen" class="screen shelf-screen" aria-labelledby="shelf-name" hidden><div class="world-bar"><a href="#museum" class="back">‹ 全部標本</a><div><p>標本館</p><h2 id="shelf-name">雙頁修復台</h2></div><span id="count" class="map-legend">已收錄 0 / 9 關</span></div>
+<div class="desk"><div class="vol-tab" role="group" aria-label="選擇植物"><button data-species="0" aria-pressed="true">霧鈴草</button><button data-species="1" aria-pressed="false">折潮蕨</button><button data-species="2" aria-pressed="false">星縫蘭</button></div>
+<div class="opened-book"><figure><img id="spec-image" src="assets/plate-1.webp" alt="霧鈴草手彩原稿與藍曬描圖"><figcaption id="spec-code">FH–001</figcaption></figure><div class="mission-page"><p class="paper-rubric">野外採集手帖</p><h3 id="spec-name">霧鈴草</h3><p id="spec-info"></p><div id="missions"></div><button class="record-link" id="read-spec">查看標本籤　↗</button></div></div></div></section>
+
+<section id="prologue-screen" class="screen prologue" aria-labelledby="prologue-title" hidden><div class="world-bar"><a class="back" href="#map">‹ 群島航圖</a><div><p>序章</p><h2 id="prologue-title">書縫微光</h2></div><a class="skip-chapter" href="play/index.html?level=1">跳過序章　›</a></div>
+<div class="prologue-inner"><div class="specimen-slide"><canvas id="leaf-lens" width="900" height="420" aria-label="金色原稿為目標，藍色葉片可左右平移。可使用下方滑桿和微調按鈕。"></canvas></div>
+<div class="instrument"><p id="lens-message" role="status" aria-live="polite">拖動藍色葉脈，讓它與金色原稿重合。</p><div class="adjustments" id="adjustments"><button id="nudge-left" aria-label="向左移動葉片">−</button><input id="leaf-offset" type="range" min="0" max="100" step="1" value="14" aria-label="描圖橫向位置"><button id="nudge-right" aria-label="向右移動葉片">＋</button></div><button id="pin-leaf" class="gold-action">落針　✧</button><a id="continue-first" class="gold-action" href="play/index.html?level=1" hidden>進入第一關　▸</a></div></div></section>
+</main>
+<dialog id="record" aria-labelledby="rn"><div class="record-inner"><button id="close" class="record-close">闔上　×</button><p id="rid" class="paper-rubric"></p><h2 id="rn"></h2><p id="caption"></p><img id="photo" alt=""><h3>兩張稿共同保留</h3><ul id="invariants"></ul><div id="editions"></div><details><summary>編目根據</summary><p id="sources"></p></details></div></dialog>
+<noscript><div class="no-js">請啟用 JavaScript 進入遊戲。</div></noscript>
+</body></html>
