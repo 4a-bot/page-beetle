@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#122721"><title>採集郵路｜翻頁蟲</title><link rel="stylesheet" href="trail.css"></head><body>
+<main>
+<header class="bar"><a class="back" href="../index.html#map">‹ 群島</a><nav aria-label="選擇郵路"><a id="dailyTab" href="?mode=daily">節候郵路</a><a id="wildTab" href="?mode=wild">野外採集</a></nav><button type="button" id="logButton" aria-label="開啟航線手帳">航線手帳</button></header>
+<div class="atlas">
+<div class="map" role="group" aria-label="三站採集航圖">
+<div class="map-grain"></div><div class="maptitle"><span id="folio"></span><h1 id="title"></h1><p id="premise"></p></div>
+<svg class="course" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="seaRoute" d="M17 60 C29 79 40 71 50 62 S72 33 82 40"></path><path id="doneRoute" pathLength="100" d="M17 60 C29 79 40 71 50 62 S72 33 82 40"></path></svg>
+<svg id="forkLines" class="course forking" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div id="stops"></div><div id="forkStops" role="group" aria-label="岔路登岸點"></div><div class="legend" id="mapCaption"></div>
+</div>
+<section class="slip" aria-labelledby="station"><div class="receipt-title"><div><div id="stampLabel" class="overline"></div><h2 id="station"></h2></div><span id="wallet"></span></div><div id="receipt" aria-live="polite"></div><div id="choices"></div><div id="extra"></div></section>
+</div>
+<div id="notice" role="status"></div>
+<dialog id="ledger" aria-labelledby="ledgerTitle"><section><header><h2 id="ledgerTitle">航線手帳</h2><button type="button" class="close">關閉</button></header><div id="pages"></div></section></dialog>
+<noscript>請啟用 JavaScript 以載入船票及採集地圖。</noscript></main>
+<script src="../garden/levels.js"></script><script src="../garden/engine.js"></script><script src="cases.js"></script><script src="routes.js"></script><script src="footprints.js"></script><script src="post.js"></script></body></html>
