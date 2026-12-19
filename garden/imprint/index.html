@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c201f"><title>紙脈壓印桌 · 翻頁蟲</title><link rel="stylesheet" href="press.css"><script defer src="../levels.js"></script><script defer src="weights.js"></script><script defer src="model.js"></script><script defer src="press.js"></script></head>
+<body><header><a href="../index.html" id="back">‹ 回到植株</a><span>翻頁蟲　／　紙脈壓印桌</span><a href="../../index.html#map">群島地圖 ↗</a></header><main>
+<section class="tray" aria-label="植物絹印壓床"><div class="rivets"></div><div class="sheet" id="sheet"><canvas id="print" width="720" height="900" aria-label="正在顯影的個人植物印樣"></canvas><div class="carriage" id="carriage" aria-hidden="true"></div></div></section>
+<aside><small>BOTANICAL PRESS</small><h1 id="name">紙脈拓片</h1><p id="route"></p><label for="pressure">滾過印床 <output id="amount">0%</output></label><input type="range" value="0" min="0" max="100" id="pressure"><p id="message" role="status">在紙上由上往下滑動，讓這次採回的葉脈顯影。</p>
+<div class="tools"><button id="press">拉下壓桿</button><button id="keep" disabled>收入印匣</button><a id="download" aria-disabled="true">下載拓片 PNG</a></div>
+<details id="original"><summary>查看原尺寸拓片</summary><img id="preview" alt="本局植物絹印，可長按儲存" hidden></details>
+<details id="chest"><summary>我的印匣 <span id="count"></span></summary><div id="shelf"></div></details>
+<details><summary>葉脈圖樣如何生成？</summary><p>每株植物各有一張生成式 AI 母圖。製作時以彎曲、伸展及墨量變化建立資料，用主成分分析學習十二個可改變形狀的方向。通關路徑決定取樣種子，瀏覽器離線合成個人的葉脈拓片。</p></details>
+</aside></main></body></html>
