@@ -1,0 +1,73 @@
+/* The drawer, clamp and movable blue exposure are parts of the workbench. */
+.cabinet-screen{position:relative;background:radial-gradient(ellipse at 18% 24%,#424835,#1b3028 45%,#101e19);padding:clamp(15px,2.3vh,32px) max(18px,calc((100vw - 1200px)/2)) 18px;}
+.cabinet-screen:before{background:linear-gradient(90deg,#172b20dc,#203830d9),url(world-opening.webp) 50% 60%/cover;opacity:.7}
+.cabinet-h{padding:0 13px;margin-bottom:12px;border-bottom:1px solid #a2996940}
+.cabinet-h h1{margin:0 0 4px;font:600 clamp(25px,3.1vw,43px)/1.2 var(--ser);letter-spacing:.09em}
+.herbarium-bench{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;min-height:330px;
+    background:linear-gradient(105deg,#172824f0,#25372ced 52%,#1a2a21d4);border:1px solid #9b8d6370;box-shadow:0 12px 50px #06180e66,inset 0 0 0 4px #19281f88}
+.light-box{margin:0;min-width:0;padding:12px 18px 10px;position:relative}
+.plate-shell{--split:72%;position:relative;height:clamp(248px,44svh,486px);isolation:isolate;overflow:hidden;
+   cursor:ew-resize;touch-action:pan-y;box-shadow:0 6px 11px #071b10a0,inset 0 0 0 3px #a18c5d;border:5px solid #8c7b55;border-radius:42% 42% 7% 7% / 9% 9% 3% 3%}
+.plate-warm,.plate-blue{position:absolute;inset:0;display:grid;place-items:center;
+   background:radial-gradient(ellipse at 50% 48%,#efead0,#d6c69b 65%,#aa926b)}
+.plate-warm:after,.plate-blue:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 48px #3a240e65;background:repeating-linear-gradient(0deg,transparent 0 3px,#635d4715 4px);opacity:.5}
+.plate-blue{background:radial-gradient(at 50% 38%,#357585,#234f60 68%,#16323e);clip-path:inset(0 0 0 var(--split))}
+.plate-shell img{width:100%;height:100%;max-height:clamp(237px,42svh,475px);object-fit:contain;filter:drop-shadow(3px 8px 6px #1d231941);pointer-events:none;user-select:none}
+.plate-shell.legacy{cursor:default}
+.plate-shell.legacy .plate-blue,.plate-shell.legacy .scanline{display:none}
+.scanline{pointer-events:none;position:absolute;left:var(--split);top:0;bottom:0;width:1px;background:#e8d599;filter:drop-shadow(1px 1px 1px #353211)}
+.scanline i{position:absolute;bottom:8%;left:-11px;background:#233c39;color:#e2c47e;border:1px solid #d6c58b;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;font:normal 14px var(--ser)}
+.plate-id,.light-label{position:absolute;top:15px;padding:3px 8px;background:#1d302adf;color:#ffe6ba;border:1px solid #a7986d9c;font:13px/1.35 var(--sans);letter-spacing:.06em}
+.plate-id{left:13px}.light-label{right:13px}
+.light-rail{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:8px;font-size:14px;color:#e6dabb}
+.light-rail input{width:62%;height:23px;accent-color:#dac080;cursor:ew-resize}
+.plant-file{padding:clamp(20px,3.8vw,60px);border-left:1px solid #a8a07245}
+#plate-seal{font:700 14px/1.3 var(--ser);display:inline-block;padding:2px 7px;color:#dcc78e;border:1px solid currentColor;transform:rotate(-3deg)}
+#plate-seal.collected{background:#a14930;color:#f6e4bd}
+#plate-name{font:650 clamp(29px,4.3vw,66px)/1.17 var(--ser);margin:12px 0;letter-spacing:.09em;color:#fff0cd}
+#plate-form{font:16px/1.55 var(--ser);color:#dfd4b2;margin:8px 0}
+#plate-law{font:17px/1.65 var(--sans);color:#f4e9c8;margin:11px 0 7px}
+#plate-parts{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;color:#b9d1b7;font-size:14px}
+#plate-parts span+span:before{content:'·';margin-right:10px;color:#d3be82}
+#plate-objectives{font-size:14px;color:#cfbea1}
+.study-link{display:inline-flex;align-items:center;justify-content:center;min-height:43px;margin-top:12px;padding:6px 24px;font:700 17px var(--ser);color:#23372b;background:linear-gradient(135deg,#f4dca3,#d7b778);border:1px solid #feebbd;box-shadow:0 3px 0 #8d7045}
+.study-link:hover,.study-link:focus-visible{background:#ffe4aa}
+.tray-controls,.tray-filters,.tray-browse{display:flex;align-items:center;gap:5px}
+.tray-controls{justify-content:space-between;padding:13px 2px 7px}
+.tray-controls button{color:#eddfbb;background:#1a2c24;border:1px solid #93856176;padding:5px 14px;min-height:38px;border-radius:2px;font:15px var(--sans)}
+.tray-controls button[aria-pressed=true]{background:#d7c393;color:#233528}
+.tray-controls button:disabled{opacity:.34;cursor:default}
+.tray-browse span{padding:0 6px;font:14px var(--sans)}
+.tray-browse button{font-size:24px;line-height:1.1}
+.cabinet-screen .drawers{display:flex;align-items:stretch;gap:8px;overflow-x:auto;position:relative;scroll-snap-type:x proximity;scrollbar-color:#a48d65 #273127;min-height:92px;border-width:3px;padding:9px;max-width:none}
+.cabinet-screen .specimen-tag{flex:0 0 clamp(82px,7.5vw,128px);min-height:0;border:2px solid transparent;margin:0;padding:2px 2px 5px;scroll-snap-align:center;cursor:pointer}
+.cabinet-screen .specimen-tag[aria-pressed=true]{border-color:#e9bf65;box-shadow:inset 0 0 0 2px #7e6634,0 1px 5px #35290e}
+.cabinet-screen .specimen-tag img{height:clamp(52px,8svh,88px)}
+.cabinet-screen .specimen-tag b{font-size:15px;letter-spacing:0}
+.empty-tray{margin:auto;padding:20px;color:#f5eacc}
+.cabinet-screen .cabinet-tools{gap:4px 20px;font-size:14px}
+@media(min-width:681px){.chart-instruments{gap:6px clamp(11px,2.6vw,38px)}}
+@media(max-width:680px){
+ .cabinet-screen{padding:12px 10px 18px}.cabinet-h{flex-direction:row;align-items:center;padding:0;margin-bottom:8px}
+ .herbarium-bench{grid-template-columns:1fr;min-height:0}.light-box{padding:7px 10px 2px}
+ .plate-shell{height:clamp(184px,31svh,280px)}.plate-shell img{max-height:clamp(176px,30svh,274px)}
+ .light-rail{margin:2px 0;gap:10px}.light-rail input{height:22px}
+ .plant-file{border:0;padding:8px 14px 12px;position:relative}.plant-file #plate-name{font-size:27px;margin:0 80px 3px 0}
+ #plate-seal{position:absolute;right:16px;top:11px}#plate-form{font-size:14px;margin:3px 0;line-height:1.4}
+ #plate-law{font-size:15px;line-height:1.45;margin:7px 0}#plate-parts{font-size:13px;margin:6px 0}
+ #plate-objectives{display:inline-block;margin-right:15px} .study-link{margin-top:1px;min-height:37px;font-size:16px}
+ .tray-controls{padding-top:7px}.tray-controls button{min-height:42px;padding:2px 10px}
+ .cabinet-screen .specimen-tag{min-height:0;flex-basis:79px}.cabinet-screen .specimen-tag img{height:47px}
+ .cabinet-screen .cabinet-tools{gap:0 14px}.cabinet-tools a{min-height:35px}
+}
+@media(max-width:680px) and (min-height:600px) and (orientation:portrait){
+ .chart-instruments{display:grid;gap:0;grid-template-columns:1fr 1fr;align-content:center;justify-items:center;padding:20px 12px}
+ .chart-instruments a:nth-child(n){position:relative;inset:auto;margin:7px 0;min-height:45px;font-size:14px}
+}
+
+#plate-habit{margin:8px 0 3px;font-size:15px;color:#e9cd8d}#plate-habit summary{cursor:pointer}#plate-habit p{color:#eee1bf;margin:4px 0;font-size:15px}
+
+#plate-missions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:12px}
+#plate-missions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 11px;margin:0;font:600 15px/1.35 var(--ser);text-decoration:none}
+#plate-missions a:not(.study-link){color:#efe4bb;background:#20392e;border:1px solid #c0a56a86}
+#plate-missions a:not(.study-link):hover,#plate-missions a:not(.study-link):focus-visible{background:#385442;border-color:#ddc990}
