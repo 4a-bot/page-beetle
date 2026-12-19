@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#132e2d"><title>雙頁製圖室｜翻頁蟲</title><link rel="stylesheet" href="studio.css"><script defer src="rules.js"></script><script defer src="patterns.js"></script><script defer src="draw.js"></script><script defer src="studio.js"></script></head>
+<body><header class="mast"><a class="back" href="../index.html#map">‹ 返回館藏地圖</a><div class="mast-title">翻頁蟲 <span>／ 雙頁製圖室</span></div><button id="open-guide" class="bare" type="button">玩法</button></header>
+<main><section class="stage" aria-labelledby="title">
+<div class="studio-title"><div><p class="kicker">FIELD CARTOGRAPHY</p><h1 id="title">雙頁製圖室</h1></div><div class="mode" id="mode-label">製圖中</div></div>
+<div class="board-head"><div class="board-tabs" aria-label="工作紙面"><button id="page0" aria-pressed="true">原稿</button><button id="page1" aria-pressed="false">描圖</button></div><span id="board-name"></span></div>
+<div id="platen"><canvas id="board-art" width="960" height="800" aria-hidden="true"></canvas><div id="grid" role="group" aria-label="製圖桌，方向鍵選格，空白鍵落筆"></div></div>
+<div class="readout"><span id="context"></span><span id="coordinates"></span></div>
+<div class="controls" id="play-controls" hidden><div class="dpad" aria-label="移動甲蟲"><button data-act="L" aria-label="向左">←</button><button data-act="U" aria-label="向上">↑</button><button data-act="D" aria-label="向下">↓</button><button data-act="R" aria-label="向右">→</button></div><button id="flip" class="button-gold">穿頁</button><button id="undo-play">退一步</button></div>
+</section><aside aria-label="製圖工具">
+<section id="editor"><div class="section-head"><h2>繪製墨路</h2><button id="undo-edit" class="bare">撤筆</button></div>
+<label class="form-label" for="title-field">作品名</label><input id="title-field" maxlength="28" placeholder="替這條墨路取名"><div id="palette" role="group" aria-label="選擇畫筆"></div>
+<p id="brush-help" class="explain"></p>
+<div class="operations"><button id="check" class="primary">驗圖</button><button id="try" class="light">試走</button></div>
+<details id="templates"><summary>換底稿</summary><div id="presets"></div></details>
+</section>
+<section id="trial" hidden><div class="section-head"><h2 id="trial-name">試走</h2><span id="move-count">0 步</span></div><div id="mission">去描圖取珠，帶回原稿的巢。</div><p id="trial-state"></p><div class="operations"><button id="restart">重走</button><button id="edit" class="primary">回製圖桌</button></div></section>
+<section id="inspection" hidden><h2>驗圖結果</h2><p id="result"></p><button id="replay" hidden>看最短解</button></section>
+<div id="notice" role="status" aria-live="polite"></div>
+<details id="exchange"><summary>交換圖譜</summary><div class="exchange-body"><p>驗圖通過後即可分享。圖碼包含兩頁完整配置，離線也能匯入。使用私人網站時，可把圖碼交給有離線遊戲的朋友。</p><button id="generate-code">製作分享圖碼</button><label class="form-label" for="code">圖碼或挑戰連結</label><textarea id="code" rows="2" spellcheck="false" placeholder="FB1-…"></textarea><div class="small-ops"><button id="import-code">匯入試走</button><button id="copy-code">複製圖碼</button><button id="copy-link">複製挑戰連結</button></div></div></details>
+<details id="drawers"><summary>我的底稿</summary><div class="exchange-body"><p>將目前兩張圖收入本機的底稿匣，可保留八份作品。</p><button id="store">收存一份底稿</button><ul id="saved"></ul></div></details>
+</aside></main>
+<dialog id="guide"><div class="section-head"><h2>製圖手冊</h2><button id="close-guide" class="bare">合上</button></div><p>甲蟲居住在原稿的根巢。沿相鄰墨脈前進，從相同座標的成對穿頁孔換頁，在描圖取到墨珠後回巢。</p><p>用原稿與描圖的按鈕切換紙面，選畫筆，再點要改的格子。使用滑鼠或觸控筆時可以按住連續畫；一次撤筆就能收回整條線。巢固定在原稿，珠固定在描圖。穿頁孔必須在兩張紙的同一格各畫一次。</p><p>甲蟲帶珠後走不上薄脈。每踩一次潮釦，墨位便在低與高之間切換。兩種墨閘各在對應墨位放行。</p><p>製圖時可用方向鍵選格，空白鍵落筆。試走時用方向鍵或相鄰格移動，空白鍵或「穿頁」換頁。</p></dialog>
+<noscript>請啟用 JavaScript 以開啟製圖室。</noscript></body></html>
