@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111e1a"><title>裂頁遠征｜翻頁蟲</title><link rel="stylesheet" href="expedition.css"><script defer src="engine.js"></script><script defer src="levels.js"></script><script defer src="stage.js"></script><script defer src="game.js"></script></head><body>
+<main class="world"><header class="bar"><a href="../index.html#map" class="home"><span aria-hidden="true">‹</span> 群島地圖</a><div class="game-name">翻頁蟲 <em>／</em> 裂頁遠征</div><button type="button" id="open-map"><span aria-hidden="true">⌖</span> 遠征地圖</button></header>
+<div class="expedition"><section class="arena" aria-label="遠征遊戲棋盤">
+<div class="arena-head"><div class="loc"><span class="badge" id="region-glyph" aria-hidden="true"></span><div><p id="en"></p><strong id="place"></strong></div></div><div class="track"><span id="stage-num"></span><strong id="step">0 步</strong></div></div>
+<div class="canvas-wrap"><canvas id="board" tabindex="0" aria-label="等角棋盤，可用方向鍵或 WASD 移動甲蟲。"></canvas><div class="compass" aria-hidden="true"><span>N ↗</span></div><div id="toast" class="toast" aria-hidden="true"></div></div>
+<div class="goal"><div class="goal-icon" aria-hidden="true">◇</div><div><span id="goal"></span><small id="extra"></small></div><span class="fire" id="fuel"></span></div>
+</section>
+<aside class="console"><div class="mission"><p class="eyebrow" id="route-label"></p><h1 id="mission"></h1><p class="brief" id="brief"></p></div>
+<div class="movement"><p class="eyebrow">移動甲蟲</p><div class="keys" role="group" aria-label="四個移動方向"><button type="button" data-dir="W" aria-label="向西，左上"><b>↖</b><span>西</span></button><button type="button" data-dir="N" aria-label="向北，右上"><b>↗</b><span>北</span></button><button type="button" data-dir="S" aria-label="向南，左下"><b>↙</b><span>南</span></button><button type="button" data-dir="E" aria-label="向東，右下"><b>↘</b><span>東</span></button></div><small>點亮格、按方向鍵或 WASD</small></div>
+<div class="tools"><button id="undo" type="button">↶ 撤一步</button><button id="hint" type="button">✧ 看路標</button><button id="reset" type="button">↺ 重走</button><button id="sound" aria-pressed="false" type="button">音效關</button></div>
+<button type="button" class="receipt-button" id="result" hidden>查看通關印與藏印</button><div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+</aside></div>
+<div class="lower"><button class="journal-trigger" id="guide" type="button">◎ 野外圖例</button><button class="journal-trigger" id="text-board" type="button">≋ 文字讀圖</button><span id="album"></span></div>
+<dialog id="journal"><div class="modal-head"><h2 id="dialog-title"></h2><button id="close-dialog" aria-label="關閉視窗" type="button">×</button></div><div id="dialog-body"></div></dialog>
+<noscript>請啟用 JavaScript 後操作遠征遊戲。</noscript></main></body></html>
